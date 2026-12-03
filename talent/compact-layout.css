@@ -1,0 +1,71 @@
+/* Talent compact workspace — viewport-oriented UI. Loaded last. */
+@media (min-width: 1000px) and (min-height: 640px) {
+ html, body, #app { height:100%; min-height:0; overflow:hidden; }
+ #app {height:100dvh; min-height:0;}
+ .layout {height:100dvh;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+ .topbar {height:48px;min-height:48px;padding:5px 16px;flex-shrink:0;}
+ .topbar .search{padding:7px 10px;height:34px;width:min(410px,36vw);font-size:12px;}
+ .topbar .field{padding:6px 9px;height:34px;font-size:12px;}
+ .topbar .role-pill{font-size:10px;padding:4px 8px;}
+ .sidebar{width:205px;flex-basis:205px;padding:12px 9px;height:100dvh}
+ .brand{font-size:17px;padding:4px 10px 11px}
+ .brand small{font-size:8px;margin-top:5px}
+ .navgrp{padding:12px 9px 5px}
+ .nav{margin:1px 0;padding:7px 10px;font-size:12px;gap:7px}
+ .sidebottom{padding:8px 8px 0;font-size:10px}
+ main#main {height:calc(100dvh - 48px);min-height:0;overflow:hidden;flex:1;display:flex;flex-direction:column;padding:8px 13px 10px;max-width:none;width:100%;}
+ #main > .uxtrail{flex:0 0 auto;margin:0 0 6px;min-height:27px;gap:8px}
+ #main > .uxtrail .btn{padding:4px 8px;font-size:11px}
+ #main > .uxtrail .breadcrumbs{font-size:11px}
+ #main > .footer{display:none}
+ .lms-pro {flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:none;overflow:hidden}
+ .lms-pro > .hrow {flex:0 0 auto;margin-bottom:5px;min-height:42px}
+ .lms-pro > .hrow h1{font-size:20px;letter-spacing:-.025em}
+ .lms-pro > .hrow .sub{font-size:11px;margin-top:0}
+ .lms-tabs {flex:0 0 auto;flex-wrap:wrap;overflow:visible;padding:2px 0 5px;margin:0 0 5px;gap:4px}
+ .lms-tabs .tab{font-size:10px;padding:5px 8px;border-radius:9px}
+ .lms-view{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 4px;scrollbar-width:thin}
+ .lms-view--overview{display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:hidden}
+ .lms-view--overview > .lms-layout{min-height:0;margin:0;grid-template-columns:1.55fr 1fr;gap:8px}
+ .lms-view--overview .card{min-height:0;overflow:auto;scrollbar-width:thin}
+ .lms-view--overview .lms-kpis{margin:0;gap:8px}
+ .lms-pro .card{padding:12px;border-radius:12px;box-shadow:0 5px 15px #1b412211}
+ .lms-kpis .kpi{padding:11px}
+ .lms-kpis .kpi .value{font-size:24px;margin:3px 0}
+ .lms-kpis .kpi .label,.lms-kpis .kpi .hint{font-size:11px}
+ .lms-pro h2{font-size:14px;margin:0 0 6px}
+ .lms-section-title{margin:0 0 7px;min-height:31px;gap:6px}
+ .lms-section-title p{margin:1px 0 0;font-size:10px;line-height:1.2}
+ .lms-pro .btn{padding:6px 10px;font-size:11px;border-radius:9px}
+ .lms-rowbar{grid-template-columns:125px 1fr 38px;gap:7px;margin:6px 0;font-size:11px}
+ .lms-rowbar .track{height:7px}
+ .lms-action-stack{gap:5px}
+ .lms-action{padding:7px 9px;border-radius:8px;gap:2px}
+ .lms-action span{font-size:10px}
+ .lms-notice{padding:6px 0}
+ .lms-notice span{font-size:10px}
+ .lms-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .lms-object{min-height:0;gap:6px}
+ .lms-object h3{font-size:13px}
+ .lms-object p,.lms-object .tiny{font-size:11px;line-height:1.3}
+ .lms-object .lms-steps span{padding:3px 6px;font-size:10px}
+ .lms-object-actions{gap:5px}
+ .lms-meta{font-size:10px}
+ .lms-milestones{margin:4px 0;gap:4px}
+ .lms-milestone{padding:4px 2px}
+ .lms-milestone small{font-size:9px}
+ .lms-pro table{font-size:11px}
+ .lms-pro th,.lms-pro td{padding:7px 8px}
+ .lms-pro .tablewrap{overflow:auto;max-height:100%}
+ .lms-pro th{position:sticky;top:0;z-index:1}
+ .lms-pro .stage-metrics{gap:8px;margin:5px 0 8px}
+ .lms-pro .stage-metrics > div{padding:9px;border-radius:10px}
+ .lms-pro .stage-metrics strong{font-size:23px}
+ .lms-pro .stage-card{margin-top:7px}
+ .fl-compact-pager{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:6px 1px 0;padding:5px 8px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:11px;color:var(--muted)}
+ .fl-compact-pager button{padding:4px 9px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);cursor:pointer}
+ .fl-compact-pager button:disabled{opacity:.35;cursor:not-allowed}
+}
+@media (max-width:999px), (max-height:639px){.topbar{height:52px;padding:6px 12px}.lms-toolbar .lms-search{display:none}}
+
+.lms-view [hidden]{display:none!important}
