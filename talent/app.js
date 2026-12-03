@@ -25,7 +25,10 @@ const navTitle=p=>(navs.find(n=>n[0]===p)||['','','Главная'])[2];
 function restoreNav(s){Object.assign(state,s);closeDrawer(true);appShell();window.scrollTo(0,0)}
 function goBack(){if(document.querySelector('.drawerbg')){backDrawer();return}const prev=navHistory.pop();if(prev){restoreNav(prev);return}if(state.page!==ENTRY)go(ENTRY);else toast('Вы на главной странице кабинета')}
 function backDrawer(){if(drawerHistory.length){const prev=drawerHistory.pop();if(prev.kind==='form')openForm(prev.key,true);else openDetail(prev.kind,prev.key,true)}else closeDrawer()}
-function navTrail(){return `<div class="uxtrail"><button class="btn mini uxback" onclick="goBack()" aria-label="Вернуться к предыдущему экрану">← Назад</button><div class="breadcrumbs"><button onclick="go(ENTRY)">Мой кабинет</button><span>›</span><span aria-current="page">${esc(navTitle(state.page))}</span></div><button class="btn mini" onclick="go(ENTRY)" title="Перейти к кабинету">⌂ Кабинет</button></div>`}
+function navTrail(){
+ if(state.page==='talent')return '';
+ return `<div class="uxtrail"><button class="btn mini uxback" onclick="goBack()" aria-label="Вернуться назад">← Назад</button></div>`;
+}
 
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const id=(type)=>type+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
@@ -71,15 +74,38 @@ const TALENT_SECONDARY_NAV=[
  ['inbox','Входящие','▣'],['tasks','Мои задачи','☑'],['people','Сотрудники','♙'],
  ['units','Подразделения','▦']
 ];
+const TALENT_ICONS={"overview":"▦","paths":"⇢","courses":"▤","enrollments":"☑","onboarding":"♙","knowledge":"▥","assessment":"◇","idp":"◎","rules":"⚙","360":"◉","reserve":"♧","scorm":"▣","advanced":"▥","reports":"▧","inbox":"▣","tasks":"☑","people":"♙","units":"▦"};
 function talentSidebar(){const t=state.tab||'overview';return `
  <nav class="talent-primary-nav" aria-label="Разделы Talent LMS">
   <div class="talent-nav-label">РАБОЧИЕ РАЗДЕЛЫ</div>
-  ${TALENT_PRIMARY_NAV.map(([id,label,group])=>`<button type="button" class="talent-side-item ${state.page==='talent'&&t===id?'active':''}" ${state.page==='talent'&&t===id?'aria-current="page"':''} title="Группа ${group} · ${esc(label)}" onclick="go('talent','${id}')"><span class="talent-side-letter">${group}</span><span class="talent-side-text">${label}</span></button>`).join('')}
+  ${TALENT_PRIMARY_NAV.map(([id,label,group])=>`<button type="button" class="talent-side-item ${state.page==='talent'&&t===id?'active':''}" ${state.page==='talent'&&t===id?'aria-current="page"':''} title="${esc(label)}" aria-label="${esc(label)}" onclick="go('talent','${id}')"><span class="talent-side-letter" aria-hidden="true">${TALENT_ICONS[id]||group}</span><span class="talent-side-text">${label}</span></button>`).join('')}
  </nav>
  <nav class="talent-secondary-nav" aria-label="Дополнительные сервисы"><div class="talent-nav-label">ДОПОЛНИТЕЛЬНО</div>
- ${TALENT_SECONDARY_NAV.map(([id,label,icon])=>`<button type="button" class="talent-side-item secondary ${state.page===id?'active':''}" ${state.page===id?'aria-current="page"':''} onclick="go('${id}')"><span class="talent-side-letter">${icon}</span><span class="talent-side-text">${label}</span></button>`).join('')}
+ ${TALENT_SECONDARY_NAV.map(([id,label,icon])=>`<button type="button" class="talent-side-item secondary ${state.page===id?'active':''}" ${state.page===id?'aria-current="page"':''} onclick="go('${id}')" title="${esc(label)}" aria-label="${esc(label)}"><span class="talent-side-letter" aria-hidden="true">${TALENT_ICONS[id]||icon}</span><span class="talent-side-text">${label}</span></button>`).join('')}
  </nav>`}
-function appShell(){document.title=ROLE_CONFIG[ROLE].label+' · Фруктовая Лавка HR'; $('#app').innerHTML=`<aside class="sidebar talent-sidebar" id="sidebar"><div class="brand">ФРУКТОВАЯ<br>ЛАВКА<small>РАСТИМ · ОБЪЕДИНЯЕМ · ДОСТАВЛЯЕМ</small></div><div class="talent-sidebar-scroll">${talentSidebar()}</div><div class="talent-user-panel" title="Демонстрационная учётная запись"><span class="talent-user-avatar" aria-hidden="true">АО</span><span class="talent-user-info"><strong>Анна Орлова</strong><small>Менеджер по развитию</small></span><span class="talent-user-demo">DEMO</span></div></aside><div class="layout"><header class="topbar"><button class="btn mobilemenu" onclick="$('#sidebar').classList.toggle('show')">☰</button><input class="search" placeholder="Поиск по разделу или сотрудникам..." value="${esc(state.query)}" oninput="setSearch(this.value)"><div class="topright"><select class="field" onchange="setUnit(this.value)">${unitOptions()}</select><span class="badge role-pill">${esc(ROLE_CONFIG[ROLE].label)}</span></div></header><main id="main"></main></div>`;renderContent();if(localStorage.getItem('fl_dark')==='1')document.body.classList.add('dark')}
+// v9.2: Edge-like compact icon rail. Shared by all Talent pages.
+const TALENT_SIDEBAR_KEY='fl_talent_sidebar_collapsed_v2';
+function isTalentSidebarCollapsed(){return localStorage.getItem(TALENT_SIDEBAR_KEY)==='1'}
+function toggleTalentSidebar(){
+ const side=document.getElementById('sidebar');
+ const btn=document.getElementById('talent-sidebar-toggle');
+ if(!side)return;
+ if(window.matchMedia('(max-width:760px)').matches){
+   const visible=side.classList.toggle('show');
+   if(btn)btn.setAttribute('aria-expanded',String(visible));
+   return;
+ }
+ const collapsed=!side.classList.contains('talent-collapsed');
+ side.classList.toggle('talent-collapsed',collapsed);
+ localStorage.setItem(TALENT_SIDEBAR_KEY,collapsed?'1':'0');
+ if(btn){
+   btn.setAttribute('aria-expanded',String(!collapsed));
+   btn.setAttribute('aria-label',collapsed?'Развернуть левое меню':'Свернуть левое меню');
+   btn.title=collapsed?'Развернуть меню':'Свернуть меню';
+   btn.textContent=collapsed?'☰':'☷';
+ }
+}
+function appShell(){document.title=ROLE_CONFIG[ROLE].label+' · Фруктовая Лавка HR'; $('#app').innerHTML=`<aside class="sidebar talent-sidebar ${isTalentSidebarCollapsed()?'talent-collapsed':''}" id="sidebar"><div class="brand"><span class="talent-brand-full">ФРУКТОВАЯ<br>ЛАВКА<small>РАСТИМ · ОБЪЕДИНЯЕМ · ДОСТАВЛЯЕМ</small></span><span class="talent-brand-mini" aria-label="Фруктовая Лавка">FL</span></div><div class="talent-sidebar-scroll">${talentSidebar()}</div><div class="talent-user-panel" title="Демонстрационная учётная запись"><span class="talent-user-avatar" aria-hidden="true">АО</span><span class="talent-user-info"><strong>Анна Орлова</strong><small>Менеджер по развитию</small></span><span class="talent-user-demo">DEMO</span></div></aside><div class="layout"><header class="topbar"><button id="talent-sidebar-toggle" class="btn talent-menu-toggle" type="button" onclick="toggleTalentSidebar()" aria-controls="sidebar" aria-expanded="${!isTalentSidebarCollapsed()}" aria-label="${isTalentSidebarCollapsed()?'Развернуть левое меню':'Свернуть левое меню'}" title="${isTalentSidebarCollapsed()?'Развернуть меню':'Свернуть меню'}">${isTalentSidebarCollapsed()?'☰':'☷'}</button><input class="search" placeholder="Поиск по разделу или сотрудникам..." value="${esc(state.query)}" oninput="setSearch(this.value)"><div class="topright"><select class="field" onchange="setUnit(this.value)">${unitOptions()}</select></div></header><main id="main"></main></div>`;renderContent();if(localStorage.getItem('fl_dark')==='1')document.body.classList.add('dark')}
 function go(page,tab='overview'){if(!isAllowed(page)){toast('Раздел недоступен для этой демороли');return}if(state.page!==page||state.tab!==tab){navHistory.push(snapshot());if(navHistory.length>60)navHistory.shift()}state.page=page;state.tab=tab;state.query='';state.drawer=null;closeDrawer(true);appShell();window.scrollTo(0,0)}
 function setUnit(u){state.unit=u;renderContent()}
 function setSearch(q){state.query=q;renderContent();const input=$('.search');if(input){input.focus();input.setSelectionRange(q.length,q.length)}}

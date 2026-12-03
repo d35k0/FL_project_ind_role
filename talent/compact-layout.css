@@ -142,3 +142,30 @@ body.dark .talent-content-title strong{color:#e0f0d9}
 .talent-user-demo{font-size:9px;color:#D0DEBB;border:1px solid #ffffff35;border-radius:5px;padding:3px 4px}
 @media (min-width:1000px){.talent-sidebar{width:242px;flex-basis:242px}}
 @media (max-width:760px){.talent-sidebar{overflow:hidden!important}.talent-sidebar-scroll{overflow-y:auto}}
+
+/* v9.2: Edge-style icon-only rail on desktop; 56px rather than hidden. */
+.talent-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:32px;padding:4px!important;border-radius:9px;font-size:19px;line-height:1;position:relative;z-index:5}
+.talent-sidebar{transition:width .18s ease,flex-basis .18s ease,padding .18s ease;will-change:width}
+.talent-brand-mini{display:none}
+@media (min-width:761px){
+ .talent-sidebar.talent-collapsed{width:56px!important;flex:0 0 56px!important;min-width:56px!important;padding:12px 5px 0!important;visibility:visible!important;pointer-events:auto!important}
+ .talent-sidebar.talent-collapsed>*{opacity:1!important}
+ .talent-sidebar.talent-collapsed .brand{padding:5px 0 14px!important;text-align:center;font-size:16px!important}
+ .talent-sidebar.talent-collapsed .talent-brand-full{display:none!important}
+ .talent-sidebar.talent-collapsed .talent-brand-mini{display:block;color:#D0DEBB;font-weight:900;letter-spacing:-.03em}
+ .talent-sidebar.talent-collapsed .talent-nav-label,.talent-sidebar.talent-collapsed .talent-side-text{display:none!important}
+ .talent-sidebar.talent-collapsed .talent-sidebar-scroll{scrollbar-width:none;overflow-y:auto;overflow-x:hidden}
+ .talent-sidebar.talent-collapsed .talent-sidebar-scroll::-webkit-scrollbar{display:none}
+ .talent-sidebar.talent-collapsed .talent-primary-nav,.talent-sidebar.talent-collapsed .talent-secondary-nav{align-items:center;gap:3px}
+ .talent-sidebar.talent-collapsed .talent-side-item{width:42px;min-width:42px;height:40px;min-height:40px;justify-content:center;padding:5px 0!important;gap:0;border-radius:9px}
+ .talent-sidebar.talent-collapsed .talent-side-letter{display:flex;width:29px;height:29px;flex:0 0 29px;font-size:16px}
+ .talent-sidebar.talent-collapsed .talent-secondary-nav{width:42px;margin-top:8px}
+ .talent-sidebar.talent-collapsed .talent-user-panel{width:56px;min-height:58px;margin:0 -5px;padding:10px 0;justify-content:center}
+ .talent-sidebar.talent-collapsed .talent-user-avatar{width:34px;height:34px}
+ .talent-sidebar.talent-collapsed .talent-user-info,.talent-sidebar.talent-collapsed .talent-user-demo{display:none!important}
+}
+@media (max-width:760px){
+ .talent-sidebar{transition:transform .18s ease}
+ .talent-menu-toggle{display:inline-flex!important}
+}
+@media (prefers-reduced-motion:reduce){.talent-sidebar{transition:none!important}}
