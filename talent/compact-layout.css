@@ -69,3 +69,76 @@
 @media (max-width:999px), (max-height:639px){.topbar{height:52px;padding:6px 12px}.lms-toolbar .lms-search{display:none}}
 
 .lms-view [hidden]{display:none!important}
+
+/* v8: Full-screen professional workspace. Purposeful hierarchy rather than smaller cards. */
+@media (min-width:1000px) and (min-height:640px) {
+ html,body,#app {height:100%;overflow:hidden}
+ .sidebar{width:242px;flex-basis:242px;padding:12px 10px;overflow-y:auto;scrollbar-width:thin}
+ .brand{font-size:17px;padding:2px 10px 12px}
+ .topbar{height:46px;min-height:46px;padding:5px 16px}
+ .layout{height:100dvh}
+ main#main{height:calc(100dvh - 46px);padding:8px 16px 10px;overflow:hidden}
+ main#main>.uxtrail{margin-bottom:5px;min-height:25px}
+ .lms-pro{min-height:0;gap:7px}
+ .lms-view{overflow:hidden;padding:0;display:flex;flex-direction:column;min-height:0}
+ .lms-section-title{flex:0 0 auto;margin:3px 0 8px;min-height:30px}
+ .lms-section-title h2{font-size:17px}
+ .lms-section-title p{font-size:11px}
+ .lms-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+ .lms-object{padding:12px;gap:7px;min-height:155px;max-height:calc((100dvh - 210px)/2)}
+ .lms-object h3{font-size:14px}
+ .lms-object p{line-height:1.22}
+ .lms-object-actions{margin-top:auto}
+ .lms-view .lms-table-card {overflow:auto;min-height:0;flex:0 1 auto;padding:0}
+ .lms-table-card table{width:100%;table-layout:fixed}
+ .lms-table-card th:nth-child(1){width:18%}.lms-table-card th:nth-child(2){width:43%}.lms-table-card th:nth-child(3){width:12%}.lms-table-card th:nth-child(4){width:17%}.lms-table-card th:nth-child(5){width:10%}
+ .lms-table-card td{white-space:normal;line-height:1.25;vertical-align:middle;padding:8px 10px}
+ .lms-table-card td .tiny{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+ .lms-table-card .lms-progress .track{height:7px}
+ .lms-pro .stage-card{overflow:auto;scrollbar-width:thin}
+ .fl-compact-pager{flex:0 0 auto;margin:7px 0 0;padding:5px 9px}
+ .lms-view--overview{display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:8px}
+}
+.talent-nav-label{font-size:10px;letter-spacing:.11em;color:#d0debb;padding:11px 9px 7px;font-weight:800}
+.talent-nav-group{border-radius:9px;margin:2px 0;color:#e3f1e4}
+.talent-nav-group summary{display:flex;gap:9px;align-items:center;list-style:none;padding:8px 9px;font-size:12px;font-weight:620;cursor:pointer;border-radius:8px}
+.talent-nav-group summary::-webkit-details-marker{display:none}
+.talent-nav-group summary:hover,.talent-nav-group[open] summary{background:#ffffff16}
+.talent-menu-letter{display:inline-grid;place-items:center;min-width:21px;height:21px;border-radius:6px;background:#d0debb1f;color:#d0debb;font-size:11px}
+.talent-nav-group[open]>.talent-nav-sub{padding:1px 5px 4px 39px;display:grid;gap:1px}
+.talent-nav-link{display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:6px 7px;font-size:11px;color:#dfedde}
+.talent-nav-link:hover{background:#ffffff15}.talent-nav-link.active{background:#D0DEBB;color:#1B4122;font-weight:750}
+.talent-nav-link:disabled{opacity:.5;cursor:not-allowed}
+.talent-chevron{margin-left:auto;color:#d0debb;font-size:14px}.talent-nav-group[open] .talent-chevron{transform:rotate(180deg)}
+.talent-content-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 7px;border-bottom:1px solid var(--border);flex:0 0 auto}
+.talent-content-title span{font-size:10px;color:var(--muted);letter-spacing:.08em;font-weight:700}
+.talent-content-title strong{font-size:17px;color:var(--forest)}
+.lms-tabs{display:none!important}
+.lms-table-card tr[hidden],.lms-card-grid>*[hidden]{display:none!important}
+body.dark .talent-content-title strong{color:#e0f0d9}
+@media(max-width:999px){.talent-nav-group summary{font-size:12px}.talent-content-title strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.talent-nav-group .talent-chevron{transition:none}}
+
+/* v9: Permanent left navigation — no content-level duplicate navigation. */
+.talent-sidebar{display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}
+.talent-sidebar>.brand{flex:0 0 auto}
+.talent-sidebar-scroll{min-height:0;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding-bottom:10px}
+.talent-primary-nav,.talent-secondary-nav{display:flex;flex-direction:column;gap:2px}
+.talent-nav-label{font-size:9px;letter-spacing:.11em;padding:8px 10px 5px;color:#c6d9c1}
+.talent-side-item{display:flex;align-items:center;width:100%;gap:9px;text-align:left;background:transparent;color:#eaf3e7;border:0;border-radius:9px;padding:7px 9px;min-height:31px;font-size:12px;line-height:1.2;font-weight:550;cursor:pointer}
+.talent-side-item:hover{background:#ffffff17}
+.talent-side-item.active{color:#1B4122;background:#D0DEBB;font-weight:750}
+.talent-side-item:focus-visible{outline:2px solid #F39200;outline-offset:-2px}
+.talent-side-letter{display:flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:22px;border-radius:6px;color:#cfe3c7;background:#ffffff14;font-size:10px;font-weight:800}
+.talent-side-item.active .talent-side-letter{color:#1B4122;background:#b9d1a8}
+.talent-side-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-secondary-nav{border-top:1px solid #ffffff25;margin-top:12px;padding-top:5px}
+.talent-side-item.secondary{opacity:.83;font-size:11px}
+.talent-user-panel{flex:0 0 auto;display:flex;align-items:center;gap:9px;border-top:1px solid #ffffff2d;background:#102f1a;padding:12px 9px;margin:0 -10px;min-height:65px;color:white}
+.talent-user-avatar{width:34px;height:34px;border-radius:50%;background:#D0DEBB;color:#1B4122;display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto}
+.talent-user-info{min-width:0;display:grid;gap:2px;flex:1}
+.talent-user-info strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-user-info small{font-size:10px;color:#c2d6c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talent-user-demo{font-size:9px;color:#D0DEBB;border:1px solid #ffffff35;border-radius:5px;padding:3px 4px}
+@media (min-width:1000px){.talent-sidebar{width:242px;flex-basis:242px}}
+@media (max-width:760px){.talent-sidebar{overflow:hidden!important}.talent-sidebar-scroll{overflow-y:auto}}
