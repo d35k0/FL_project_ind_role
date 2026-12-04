@@ -1,0 +1,47 @@
+/* v15.1: responsive viewport-height and browser zoom fixes.
+   The shell remains fixed; all content is reachable through the central scroll area. */
+@media (min-width:1000px) and (min-height:640px) {
+  main#main { min-height:0; }
+  .lms-pro { min-height:0; }
+  .lms-pro > .lms-view {
+    min-height:0;
+    flex:1 1 auto;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior-y:contain;
+    scrollbar-width:thin;
+    scrollbar-gutter:stable;
+  }
+  /* Overview is a vertical flow of KPI, charts and the complete department table.
+     Do not size the blocks as fractions of the viewport and clip the last one. */
+  .lms-pro.s1-workspace > .lms-view[data-lms-tab="overview"] {
+    display:block;
+    overflow-y:auto;
+  }
+  .lms-pro.s1-workspace > .lms-view[data-lms-tab="overview"] > * {
+    min-width:0;
+  }
+  .lms-pro.s1-workspace > .lms-view[data-lms-tab="overview"] .s1-table {
+    overflow-x:auto;
+    overflow-y:visible;
+  }
+}
+/* A change of zoom can put the viewport below desktop breakpoints.
+   Keep the content accessible without ever forcing a fixed-height clipped view. */
+@media (max-width:999px), (max-height:639px) {
+  .lms-pro.s1-workspace > .lms-view[data-lms-tab="overview"] {
+    display:block;
+    overflow-y:visible;
+  }
+}
+/* Components respond to available width, not just device type. */
+@media (max-width:1250px) {
+  .s1-overview-grid { grid-template-columns: minmax(0,1fr); }
+  .s1-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:680px) {
+  .s1-kpis { grid-template-columns: minmax(0,1fr); }
+  .s1-unit { gap:8px; }
+  .s1-unit label { width:110px; white-space:normal; }
+  .s1-overview-grid { grid-template-columns: minmax(0,1fr); }
+}

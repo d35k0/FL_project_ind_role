@@ -1,0 +1,30 @@
+/* Optional Talent/LMS professional skin. Brand tokens stay in style.css */
+.lms-pro{--lms-border:#dfe8db;--lms-ink:#1B4122;--lms-muted:#58705f;--lms-mist:rgba(208,222,187,.24);max-width:1510px}
+.lms-pro .hrow{margin-bottom:20px}
+.lms-tabs{display:flex;flex-wrap:wrap;gap:7px;overflow-x:auto;padding:5px 1px 14px;margin-bottom:8px}
+.lms-tabs .tab{font-weight:650;white-space:nowrap;border-radius:20px;padding:8px 13px}
+.lms-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px)}
+.lms-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;color:var(--green)}
+.lms-search input{border:0;background:transparent;outline:0;padding:5px;width:100%;color:var(--text)}
+.lms-search:focus-within{outline:2px solid var(--green);outline-offset:3px;border-radius:5px}
+.lms-toolbar select{max-width:240px}
+.lms-kpis{margin-bottom:17px}.lms-kpis .kpi{border-color:rgba(255,255,255,.6);background:linear-gradient(125deg,rgba(255,255,255,.88),rgba(208,222,187,.28));backdrop-filter:blur(14px)}
+.lms-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+.lms-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 15px;flex-wrap:wrap}
+.lms-section-title h2{margin:0}.lms-section-title p{margin:3px 0 0}
+.lms-rowbar{display:grid;grid-template-columns:155px 1fr 43px;align-items:center;gap:10px;margin:15px 0;font-size:12px}
+.lms-rowbar .track{height:11px}
+.lms-rowbar b{text-align:right;font-size:13px}
+.lms-action-stack{display:grid;gap:9px}.lms-action{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:13px;text-align:left;display:flex;flex-direction:column;gap:6px}.lms-action:hover{border-color:var(--green);background:var(--sage)}.lms-action span{font-size:12px;color:var(--muted)}
+.lms-notice{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--border)}.lms-notice span{color:var(--muted);font-size:12px}
+.lms-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lms-object{display:flex;flex-direction:column;gap:12px;min-height:235px;transition:transform .15s,box-shadow .15s}.lms-object:hover{transform:translateY(-2px);box-shadow:0 10px 24px #1b412216}.lms-object h3{margin:0;font-size:17px;color:var(--forest)}.lms-object p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.lms-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.lms-object-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.lms-steps{display:flex;flex-direction:column;gap:5px;margin:4px 0}.lms-steps span{background:var(--bg);padding:7px 10px;border-radius:7px;font-size:12px}
+.lms-progress{display:flex;align-items:center;gap:8px;min-width:100px}.lms-progress .track{flex:1;min-width:50px}
+.lms-milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.lms-milestone{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--border);background:var(--bg);padding:9px 2px;border-radius:10px;color:var(--text)}.lms-milestone span{font-weight:800}.lms-milestone small{font-size:10px}.lms-milestone.done{background:var(--sage);border-color:var(--green)}
+.lms-article{white-space:pre-wrap;line-height:1.75;color:var(--text);font-size:14px}
+@media(max-width:1100px){.lms-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.lms-layout,.lms-card-grid{grid-template-columns:1fr}.lms-rowbar{grid-template-columns:100px 1fr 38px}.lms-toolbar{padding:10px}.lms-toolbar select{max-width:100%}.lms-pro .hrow h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.lms-object{transition:none}.lms-object:hover{transform:none}}
+/* Stage 3 UI additions */
+.stage-card{margin-top:16px}.stage-card p{line-height:1.55}.stage-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 18px}.stage-metrics>div{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:20px;display:grid;gap:7px}.stage-metrics strong{color:var(--green);font-size:30px}.stage-metrics span{color:var(--muted);font-size:12px}.stage-card .field{max-width:100%}@media(max-width:700px){.stage-metrics{grid-template-columns:1fr}}
