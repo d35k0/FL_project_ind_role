@@ -1,0 +1,28 @@
+/* v15: Consistent enterprise workspace tokens; preserve the user's corporate palette. */
+:root{--fl-v15-ink:#1b4122;--fl-v15-green:#007a55;--fl-v15-orange:#f39200;--fl-v15-bg:#f5f7f5;--fl-v15-border:#dde7df;--fl-v15-muted:#617367}
+body:not(.dark) #main{color:var(--fl-v15-ink)}
+body:not(.dark) #main :is(.s1-workspace,.s2-workspace,.v12-workspace,.v13-workspace,.s4-workspace){font-family:inherit}
+body:not(.dark) #main :is(.s1-workspace,.s2-workspace,.v12-workspace,.v13-workspace,.s4-workspace) :is(table){font-variant-numeric:tabular-nums}
+body:not(.dark) #main :is(.s1-workspace,.s2-workspace,.v12-workspace,.v13-workspace,.s4-workspace) :is(thead th){background:#f4f8f3;color:#54685b;font-weight:700;letter-spacing:.015em}
+body:not(.dark) #main :is(.s1-workspace,.s2-workspace,.v12-workspace,.v13-workspace,.s4-workspace) :is(tbody tr:hover){background:#f7faf6}
+body:not(.dark) #main :is(.s1-workspace,.s2-workspace,.v12-workspace,.v13-workspace,.s4-workspace) :is(.btn.primary,button.primary){background:#007a55;color:white;border-color:#007a55}
+body:not(.dark) #main :is(.s1-workspace,.s2-workspace,.v12-workspace,.v13-workspace,.s4-workspace) :is(.btn,button){transition:background .12s,border-color .12s}
+body:not(.dark) :is(.s1-pill,.s2-chip,.v12-status,.v13-pill){font-weight:650}
+body:not(.dark) .drawerbg{background:rgba(19,43,27,.25)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:110!important}
+body:not(.dark) .drawer{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+body:not(.dark) :is(.drawer,.v13-panel,.s4-card,.v12-table,.s1-panel,.s2-panel){box-shadow:0 2px 9px rgba(27,65,34,.035)}
+.v15-help-button{flex:none;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #dfe7df;border-radius:8px;color:#007a55;background:#f7faf6;cursor:pointer;font-size:13px;font-weight:800}
+.v15-help-button:hover{background:#e8f4eb}.v15-help-button:focus-visible{outline:2px solid #f39200;outline-offset:2px}
+.v15-guide{display:flex;flex-direction:column;gap:14px;padding:8px 0 24px;color:#244831;font-size:13px}
+.v15-guide p{line-height:1.55;margin:0}.v15-guide h3{margin:4px 0 0;font-size:13px}.v15-guide ul{margin:0;padding-left:22px;display:grid;gap:9px}.v15-guide-role{padding:14px;border:1px solid #deeadf;border-radius:10px;background:#f4f8f2;display:flex;flex-direction:column;gap:5px}.v15-guide-role span{font-size:11px;color:#637568}.v15-related{display:flex;flex-wrap:wrap;gap:8px}.v15-guide-foot{border-top:1px solid #e0e9df;padding-top:12px;color:#637568;font-size:11px;line-height:1.55}
+.v15-actions{background:#fff;border:1px solid #dee8de;border-radius:12px;padding:14px;color:#1b4122;margin:14px 0 6px;min-width:0}
+.v15-actions-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.v15-actions-head>div{display:flex;flex-direction:column;gap:5px}.v15-actions-head strong{font-size:14px}.v15-actions-head small{color:#657869;font-size:11px;line-height:1.45}.v15-action-facts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;background:#f6faf5;border-radius:8px;padding:9px 11px;font-size:11px;color:#506657}.v15-action-facts b{color:#1b4122}
+.v15-actionrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ebf0e9}.v15-comment{min-width:0;flex:1}.v15-comment b{font-size:12px}.v15-comment>span{display:inline-block;font-size:10px;margin-left:9px;color:#607467}.v15-comment p{font-size:12px;line-height:1.4;margin:5px 0;overflow-wrap:anywhere;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.v15-comment small{color:#6b7b70;font-size:10px}.v15-rowactions{display:flex;gap:6px;flex-shrink:0}.v15-rowactions .btn{font-size:11px;white-space:nowrap}.v15-empty{color:#748474;font-size:12px;padding:18px}
+.v15-list{display:flex;flex-direction:column;gap:10px;padding-bottom:24px}.v15-allnote{border:1px solid #e0e9de;border-radius:10px;padding:12px}.v15-allnote b{font-size:12px}.v15-allnote p{font-size:12px;line-height:1.55;overflow-wrap:anywhere}.v15-allnote small{color:#617367}.v15-allnote>div{margin-top:10px}
+.v15-followup-form{display:grid;gap:14px;padding-bottom:22px;font-size:12px}.v15-source{background:#f7faf5;padding:12px;border:1px solid #e0e8df;border-radius:9px;margin:0;line-height:1.6;overflow-wrap:anywhere}.v15-followup-form label{display:grid;gap:6px;font-weight:650}.v15-followup-form .field{width:100%;min-height:36px}.v15-formcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v15-form-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.v15-actionrow{align-items:flex-start;flex-direction:column}.v15-rowactions{flex-wrap:wrap}}
+@media(max-width:600px){.v15-actions-head{align-items:flex-start;flex-direction:column}.v15-formcols{grid-template-columns:1fr}.v15-help-button{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){body:not(.dark) #main button{transition:none!important}}
+
+/* A single primary search in the top header; planning keeps its period and status filters. */
+.v13-filterbar .v13-searchlabel{display:none!important}
