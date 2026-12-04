@@ -1,33 +1,9 @@
-/* FL Talent v15 — cross-module UX, role-specific help and actionable comments.
+/* FL Talent v15 — cross-module UX and actionable comments.
  * No external services. Works on existing data and persists only user-created follow-ups.
  */
 (function(){
 'use strict';
 const esc15=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const meta={
- overview:['HR Analytics Lead','Контроль охвата, завершения, просрочек и замечаний','Сверять KPI с назначениями','Открывать проблемные записи','Не путать комментарий и задачу'],
- paths:['Learning Architect','Последовательности курсов с назначением по должностям и функциям','Создать траекторию из нескольких курсов','Изменить порядок этапов','Назначить сотруднику без дублей'],
- courses:['Instructional Designer','Единый каталог и параметры учебных курсов','Создать и отредактировать курс','Проверить содержание и категорию','Проверить связанные назначения'],
- enrollments:['LMS Administrator','Назначения, сроки и результаты прохождения','Назначить нескольким сотрудникам','Обновить статус и прогресс','Проверить, что дубликаты исключены'],
- onboarding:['Onboarding Manager','Адаптация 1/30/60/90 и контроль наставников','Выбрать наставника из сотрудников','Сохранить контрольные точки и заметки','Создать задачу по замечанию на Обзоре'],
- knowledge:['Knowledge Manager','Корпоративные инструкции и материалы','Создать и опубликовать материал','Проверить редактирование и статус','Найти статью по содержанию'],
- assessment:['Assessment Specialist','Оценка компетенций и документирование результата','Выбрать оценщика из справочника','Указать наблюдение и балл','Создать ИПР по оценке'],
- idp:['Talent Development Manager','Индивидуальные цели и действия развития','Привязать курс и срок','Проверить прогресс выполнения','Открыть связанные замечания'],
- rules:['Learning Planning Manager','Планирование обучения по периоду, аудитории и программе','Создать план и ответственного HR','Утвердить план до запуска','Сверить план-факт и отсутствие дублей'],
- '360':['Organizational Psychologist','Опросные циклы обратной связи и порог результатов','Выбрать аудиторию из списка','Настроить срок и порог ответов','Проверить ограничение демонстрационной анонимности'],
- reserve:['Succession Planning Expert','Кандидаты, готовность и развитие преемников','Выбрать сотрудника и наставника','Оценить готовность к роли','Зафиксировать решение'],
- scorm:['LMS Integration Engineer','Локальная инспекция ZIP-манифеста SCORM','Проверить пакет с imsmanifest.xml','Проверить отсутствие манифеста','Не считать инспектор SCORM-плеером'],
- advanced:['People Analytics Engineer','Контроль результатов на основе фактов обучения','Сравнить KPI и реестры','Проверить фильтр срока назначений','Не трактовать данные как помесячную историю завершения'],
- reports:['HR Reporting Specialist','Рабочие реестры с фильтрами и CSV','Переключить все семь отчётов','Проверить сортировку и страницы','Выгрузить фильтрованную выборку в Excel']
-};
-const connections={overview:['advanced','reports'],paths:['courses','enrollments'],courses:['paths','enrollments'],enrollments:['rules','reports'],onboarding:['assessment','idp'],knowledge:['courses','onboarding'],assessment:['idp','360'],idp:['assessment','reserve'],rules:['enrollments','reports'],'360':['assessment','idp'],reserve:['idp','360'],scorm:['courses','knowledge'],advanced:['reports','overview'],reports:['advanced','rules']};
-const titles={overview:'Обзор',paths:'Траектории',courses:'Курсы',enrollments:'Назначения',onboarding:'Адаптация',knowledge:'База знаний',assessment:'Оценка',idp:'ИПР',rules:'Планирование обучения','360':'Оценка 360°',reserve:'Кадровый резерв',scorm:'SCORM',advanced:'Расширенная аналитика',reports:'Отчёты'};
-function current(){return state.page==='talent'?state.tab||'overview':'overview'}
-window.v15ShowGuide=function(){
- const id=current(),m=meta[id]||meta.overview,links=connections[id]||[];
- const content=`<div class="v15-guide"><div class="v15-guide-role"><span>Эксперт модуля</span><strong>${esc15(m[0])}</strong></div><p>${esc15(m[1])}</p><h3>Контроль качества раздела</h3><ul>${m.slice(2).map(x=>`<li>${esc15(x)}</li>`).join('')}</ul><h3>Связанные разделы</h3><div class="v15-related">${links.map(t=>`<button type="button" class="btn" onclick="closeDrawer();go('talent','${t}')">${esc15(titles[t])}</button>`).join('')}</div><div class="v15-guide-foot">UI Designer · UX Designer · Frontend Architect · Data Architect · QA Engineer проверяют все разделы. Это проектные роли, а не агенты, работающие в интерфейсе.</div></div>`;
- modal('Как работать с разделом',content);
-};
 // Accessible Escape-to-close and first-focus behavior for the existing right-hand form.
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&document.querySelector('.drawerbg')){e.preventDefault();closeDrawer();}
@@ -67,7 +43,11 @@ window.v15SaveFollowup=function(key){const ownerId=document.getElementById('v15-
  persist();closeDrawer();renderContent();toast('Действие сохранено');
 };
 const previousTalent=talent;
-talent=function(embedded=false){const html=previousTalent(embedded);if(embedded||state.tab!=='overview')return html;return html+worklist()};
+talent = function (embedded = false) {
+  const html = previousTalent(embedded);
+  if (!embedded && state.tab === 'overview') return `<div class="talent-overview">${html}${worklist()}</div>`;
+  return html;
+};
 // A single accessible tooltip/focus style is shared by all modules; no second page title.
 if(typeof renderContent==='function')renderContent();
 })();

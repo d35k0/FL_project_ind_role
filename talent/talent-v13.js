@@ -79,9 +79,5 @@ window.v13MarkDone=id=>{const p=db.learningPlans.find(x=>x.id===id);if(!p||p.sta
 // Explicitly rewrap the final page renderer after all previous stage overrides.
 const previousTalent=talent;
 talent=function(embedded=false){if(!embedded&&state.tab==='rules')return `<div class="lms-pro v13-outer">${page()}</div>`;return previousTalent(embedded)};
-const title=window.TALENT_PAGE_TITLES;if(title)title.rules='Планирование обучения';
-if(typeof TALENT_PAGE_TITLES!=='undefined')TALENT_PAGE_TITLES.rules='Планирование обучения';
-try{const nav=TALENT_PRIMARY_NAV.find(x=>x[0]==='rules');if(nav)nav[1]='Планирование обучения'}catch(_e){}
-try{const nav=TALENT_MENU.find(x=>x[0]==='J');if(nav&&nav[2])nav[2]=nav[2].map(x=>x[0]==='rules'?['rules','Планирование обучения']:x)}catch(_e){}
 if(typeof appShell==='function')appShell();
 })();

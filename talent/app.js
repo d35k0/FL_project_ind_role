@@ -71,26 +71,17 @@ const unitOptions=()=>['Все подразделения',...db.units.map(x=>x.
 const stages=['Новый','Скрининг','Интервью','Оффер','Принят'];
 const roleNames={director:'Директор / аналитик',hr:'Кадровик',recruit:'Подборщик',talent:'Развитие'};
 const navs=[['home','◫','Общий обзор'],['inbox','▣','Входящие'],['tasks','☑','Мои задачи'],['people','♙','Сотрудники'],['units','▦','Подразделения'],['divider','','РАБОЧИЕ КАБИНЕТЫ'],['director','▥','Директор / аналитик'],['hr','▤','Кадровик'],['recruit','♧','Подборщик'],['talent','✦','Развитие персонала'],['divider','','СЕРВИСЫ'],['reports','▧','Отчёты и экспорт'],['audit','◷','Журнал изменений']];
-// Flat navigation was approved in v9; obsolete A–J menu definition removed.
-const TALENT_PRIMARY_NAV=[
- ['overview','Обзор','A'],['paths','Траектории','C'],['courses','Курсы','B'],
- ['enrollments','Назначения','E'],['onboarding','Адаптация','D'],['knowledge','База знаний','B'],
- ['assessment','Оценка','F'],['idp','ИПР','G'],['rules','Планирование обучения','J'],
- ['360','Оценка 360°','F'],['reserve','Кадровый резерв','G'],['scorm','SCORM','J'],
- ['advanced','Расширенная аналитика','I'],['reports','Отчёты','I']
-];
 const TALENT_SECONDARY_NAV=[
  ['inbox','Входящие','▣'],['tasks','Мои задачи','☑'],['people','Сотрудники','♙'],
  ['units','Подразделения','▦']
 ];
-const TALENT_ICONS={"overview":"▦","paths":"⇢","courses":"▤","enrollments":"☑","onboarding":"♙","knowledge":"▥","assessment":"◇","idp":"◎","rules":"⚙","360":"◉","reserve":"♧","scorm":"▣","advanced":"▥","reports":"▧","inbox":"▣","tasks":"☑","people":"♙","units":"▦"};
 function talentSidebar(){const t=state.tab||'overview';return `
  <nav class="talent-primary-nav" aria-label="Разделы Talent LMS">
   <div class="talent-nav-label">РАБОЧИЕ РАЗДЕЛЫ</div>
-  ${TALENT_PRIMARY_NAV.map(([id,label,group])=>`<button type="button" class="talent-side-item ${state.page==='talent'&&t===id?'active':''}" ${state.page==='talent'&&t===id?'aria-current="page"':''} title="${esc(label)}" aria-label="${esc(label)}" onclick="go('talent','${id}')"><span class="talent-side-letter" aria-hidden="true">${TALENT_ICONS[id]||group}</span><span class="talent-side-text">${label}</span></button>`).join('')}
+  ${TALENT_SECTIONS.map(({id,label})=>`<button type="button" class="talent-side-item ${state.page==='talent'&&t===id?'active':''}" ${state.page==='talent'&&t===id?'aria-current="page"':''} title="${esc(label)}" aria-label="${esc(label)}" onclick="go('talent','${id}')"><span class="talent-side-letter" aria-hidden="true">${workspaceIcon(id)}</span><span class="talent-side-text">${label}</span></button>`).join('')}
  </nav>
  <nav class="talent-secondary-nav" aria-label="Дополнительные сервисы"><div class="talent-nav-label">ДОПОЛНИТЕЛЬНО</div>
- ${TALENT_SECONDARY_NAV.map(([id,label,icon])=>`<button type="button" class="talent-side-item secondary ${state.page===id?'active':''}" ${state.page===id?'aria-current="page"':''} onclick="go('${id}')" title="${esc(label)}" aria-label="${esc(label)}"><span class="talent-side-letter" aria-hidden="true">${TALENT_ICONS[id]||icon}</span><span class="talent-side-text">${label}</span></button>`).join('')}
+ ${TALENT_SECONDARY_NAV.map(([id,label,icon])=>`<button type="button" class="talent-side-item secondary ${state.page===id?'active':''}" ${state.page===id?'aria-current="page"':''} onclick="go('${id}')" title="${esc(label)}" aria-label="${esc(label)}"><span class="talent-side-letter" aria-hidden="true">${workspaceIcon(id)}</span><span class="talent-side-text">${label}</span></button>`).join('')}
  </nav>`}
 // v9.2: Edge-like compact icon rail. Shared by all Talent pages.
 const TALENT_SIDEBAR_KEY='fl_talent_sidebar_collapsed_v2';
@@ -114,8 +105,7 @@ function toggleTalentSidebar(){
    btn.textContent=collapsed?'☰':'☷';
  }
 }
-const TALENT_PAGE_TITLES={overview:'Обзор',paths:'Траектории обучения',courses:'Каталог курсов',enrollments:'Назначения обучения',onboarding:'Адаптация 30 / 60 / 90',knowledge:'База знаний',assessment:'Оценка компетенций',idp:'Индивидуальные планы развития',rules:'Планирование обучения','360':'Оценка 360°',reserve:'Кадровый резерв',scorm:'SCORM',advanced:'Расширенная аналитика',reports:'Отчёты LMS'};
-function talentPageTitle(){return state.page==='talent'?(TALENT_PAGE_TITLES[state.tab]||'Обзор'):(TALENT_SECONDARY_NAV.find(([id])=>id===state.page)?.[1]||'Рабочий кабинет')}
+function talentPageTitle(){return state.page==='talent'?(talentSectionsById.get(state.tab)?.title||'Обзор'):(TALENT_SECONDARY_NAV.find(([id])=>id===state.page)?.[1]||'Рабочий кабинет')}
 function appShell(){document.title=ROLE_CONFIG[ROLE].label+' · Фруктовая Лавка HR'; $('#app').innerHTML=`<aside class="sidebar talent-sidebar ${isTalentSidebarCollapsed()?'talent-collapsed':''}" id="sidebar"><div class="brand"><span class="talent-brand-full">ФРУКТОВАЯ<br>ЛАВКА<small>РАСТИМ · ОБЪЕДИНЯЕМ · ДОСТАВЛЯЕМ</small></span><span class="talent-brand-mini" aria-label="Фруктовая Лавка">FL</span><button id="talent-sidebar-toggle" class="talent-menu-toggle talent-sidebar-control" type="button" onclick="toggleTalentSidebar()" aria-controls="sidebar" aria-expanded="${!isTalentSidebarCollapsed()}" aria-label="${isTalentSidebarCollapsed()?'Развернуть левое меню':'Свернуть левое меню'}" title="${isTalentSidebarCollapsed()?'Развернуть меню':'Свернуть меню'}">${isTalentSidebarCollapsed()?'☰':'☷'}</button></div><div class="talent-sidebar-scroll">${talentSidebar()}</div><div class="talent-user-panel" title="Демонстрационная учётная запись"><span class="talent-user-avatar" aria-hidden="true">АО</span><span class="talent-user-info"><strong>Анна Орлова</strong><small>Менеджер по развитию</small></span><span class="talent-user-demo">DEMO</span></div></aside><div class="layout"><header class="topbar"><h1 class="talent-topbar-title" id="talent-current-page-title">${talentPageTitle()}</h1><input class="search" placeholder="Поиск по разделу или сотрудникам..." value="${esc(state.query)}" oninput="setSearch(this.value)"><div class="topright"><select class="field" onchange="setUnit(this.value)">${unitOptions()}</select></div></header><main id="main"></main></div>`;renderContent();if(localStorage.getItem('fl_dark')==='1')document.body.classList.add('dark')}
 function go(page,tab='overview'){if(!isAllowed(page)){toast('Раздел недоступен для этой демороли');return}if(state.page!==page||state.tab!==tab){navHistory.push(snapshot());if(navHistory.length>60)navHistory.shift()}state.page=page;state.tab=tab;state.query='';state.drawer=null;closeDrawer(true);appShell();window.scrollTo(0,0)}
 function setUnit(u){state.unit=u;if(typeof window.s4Set==='function')window.s4Set('unit',u);else renderContent()}

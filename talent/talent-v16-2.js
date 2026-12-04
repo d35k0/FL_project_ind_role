@@ -6,7 +6,8 @@
  const MIN_SCALE=.78;
  function findTarget(main){
    // Only the two mostly read-only dashboard views: large editable registers still scroll naturally.
-   if(main.querySelector('.lms-view[data-lms-tab="overview"]'))return main.querySelector('.lms-pro.s1-workspace');
+    const overview=main.querySelector('.talent-overview');
+    if(overview)return overview;
    if(main.querySelector('.s4-workspace') && !main.querySelector('.s4-report-nav'))return main.querySelector('.s4-workspace');
    return null;
  }
@@ -21,8 +22,10 @@
    // Do not downscale content when user has requested larger system text.
    if(window.matchMedia('(prefers-contrast: more)').matches)return;
    const mainStyle=getComputedStyle(main);
-   const top=target.getBoundingClientRect().top-main.getBoundingClientRect().top;
-   const usable=main.clientHeight-top-parseFloat(mainStyle.paddingBottom||0)-30;
+    const top=target.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop;
+    const footer=main.querySelector(':scope > .footer');
+    const footerSpace=footer?.offsetHeight ? footer.offsetHeight+parseFloat(getComputedStyle(footer).marginTop) : 0;
+    const usable=main.clientHeight-top-parseFloat(mainStyle.paddingBottom||0)-footerSpace-1;
    if(usable<250)return;
    let natural=target.getBoundingClientRect().height;
    if(!Number.isFinite(natural)||natural<=0)return;
@@ -46,10 +49,12 @@
  }
  function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>requestAnimationFrame(fit));}
  function init(){
-   const main=document.getElementById('main');if(!main){setTimeout(init,100);return;}
-   new MutationObserver(schedule).observe(main,{childList:true,subtree:false});
+    const app=document.getElementById('app');
+    // Navigation rebuilds both #main and #sidebar, but keeps #app.
+    new MutationObserver(records=>{
+      if(records.some(record=>record.target===app || record.target.id==='main' || record.target.id==='sidebar'))schedule();
+    }).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
    window.addEventListener('resize',schedule,{passive:true});
-   const side=document.getElementById('sidebar');if(side)new MutationObserver(schedule).observe(side,{attributes:true,attributeFilter:['class']});
    schedule();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
