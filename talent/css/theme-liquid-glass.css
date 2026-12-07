@@ -1,0 +1,58 @@
+
+/* Fruktovaya Lavka — optional visual theme. No JS, no UI toggles.
+   Remove the <link> for classic appearance. Keep after style.css. */
+:root {
+  --forest:#1B4122;
+  --green:#007A55;
+  --orange:#F39200;
+  --sage:#D0DEBB;
+  --bg:#F0F5ED;
+  --border:rgba(27,65,34,.16);
+  --shadow:0 12px 34px rgba(27,65,34,.09);
+}
+body {
+  background:radial-gradient(ellipse at 86% 4%,rgba(208,222,187,.75),transparent 40%),
+             radial-gradient(ellipse at 12% 92%,rgba(0,122,85,.09),transparent 44%),
+             var(--bg);
+  background-attachment:fixed;
+}
+.topbar {
+  background:rgba(255,255,255,.72);
+  border-bottom:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(20px) saturate(135%);
+  backdrop-filter:blur(20px) saturate(135%);
+  box-shadow:0 7px 22px rgba(27,65,34,.05);
+}
+.sidebar {
+  background:linear-gradient(160deg,#1B4122,#164D39 85%);
+  box-shadow:12px 0 32px rgba(27,65,34,.08);
+}
+.nav.active { background:rgba(208,222,187,.95); }
+.card.kpi {
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:20px;
+  box-shadow:0 13px 30px rgba(27,65,34,.07),inset 0 1px 0 rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.card:not(.kpi),.ticket,.lane,.drawer { border-radius:18px; }
+/* Operational screens stay opaque for comfortable reading. */
+.card:not(.kpi),.ticket,.drawer { background:var(--card); }
+.field,.search,.tab { border-radius:12px; }
+.btn { border-radius:12px; transition:transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover:not(:disabled) { transform:translateY(-1px); }
+.btn.primary:hover:not(:disabled) { box-shadow:0 7px 20px rgba(0,122,85,.2); }
+.drawerbg { background:rgba(18,43,32,.37);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px); }
+:where(.btn,.nav,.tab,.field,.search):focus-visible {outline:3px solid var(--orange);outline-offset:3px}
+/* Respect existing dark theme when enabled by the existing application. */
+body.dark { background:#17271c; }
+body.dark .topbar { background:rgba(36,54,41,.88);border-color:rgba(255,255,255,.12); }
+body.dark .card.kpi {background:rgba(36,54,41,.92);border-color:rgba(255,255,255,.13)}
+@media (prefers-reduced-motion:reduce) {.btn {transition:none}.btn:hover:not(:disabled){transform:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+ .topbar,.card.kpi {background:#fff}
+ body.dark .topbar,body.dark .card.kpi {background:#243629}
+}
+/* Entry screen: subtle glass on the existing role cards; no new controls */
+.role {background:rgba(255,255,255,.78)!important;box-shadow:0 12px 30px rgba(27,65,34,.08)!important;border-color:rgba(255,255,255,.95)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
