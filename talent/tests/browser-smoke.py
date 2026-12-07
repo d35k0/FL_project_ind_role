@@ -37,7 +37,6 @@ with sync_playwright() as p:
     page.get_by_role('button',name='← Компания').click()
     assert page.locator('select[name="unit"]').input_value()=='Все подразделения'
     page.locator('#D14').select_option('name')
-    page.screenshot(path='/mnt/data/FL_v17.1.1_overview.png')
     assert page.locator('.v17-kpi').count()==4
     assert page.evaluate('db.people.length')==163
     assert page.evaluate('db.enrollments.length')==63
