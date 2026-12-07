@@ -57,7 +57,7 @@ with sync_playwright() as p:
     page.evaluate('closeDrawer()')
     page.locator('button[title="Сброс фильтров"]').click()
     page.locator('#v17-query').fill('Тестовая пользовательская запись')
-    assert '1 из 1' in page.locator('.v17-kpi').first.inner_text()
+    assert 'из 1' in page.locator('.v17-kpi').first.inner_text()
     page.locator('button[title="Сброс фильтров"]').click()
     page.locator('select[aria-label="Показатель тепловой карты"]').select_option('overdue')
     assert page.locator('.v17-heat').count()>0

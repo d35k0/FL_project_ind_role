@@ -13,3 +13,6 @@ body:not(.dark) .topbar{background:#fff;backdrop-filter:none}body .sidebar{backg
 /* Match analytical rows and halve the previous 43px filter height on desktop. */
 @media(min-width:1001px){.v17-header-filters :is(.field,.btn){height:22px!important;min-height:22px!important;max-height:22px!important;line-height:18px!important}}
 #D07 .v17-card-head,#D08 .v17-card-head{min-height:28px}#D08:has(.v17-card-head) .v17-context{min-height:24px}
+
+/* v19: independent filter dimensions */
+.v17-header-filters .v17-filter{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) auto}.v19-filter-note{font-size:12px;line-height:1.45;color:var(--muted);padding:6px 10px;border:1px solid var(--border);border-radius:6px}.topbar.v19-local-unit .topright{display:none!important}@media(max-width:760px){.v17-header-filters .v17-filter{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.v17-overview{--fl-compact-header:150px}.v17-overview:has(.v17-dates){--fl-compact-header:180px}}
