@@ -22,6 +22,22 @@ with sync_playwright() as p:
     storage={key:json.dumps(seed,ensure_ascii=False),'fl_talent_sidebar_collapsed_v2':'0'}
     storage_script='<script>Object.defineProperty(window,"localStorage",{value:(()=>{const m=new Map(Object.entries('+json.dumps(storage,ensure_ascii=False).replace('</','<\\/')+'));return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)};})()});</script>'
     page.set_content(html.replace('<head>','<head>'+storage_script,1),wait_until='load')
+    assert page.locator('#S02 #D01').count()==1
+    assert page.locator('#main .v17-filter').count()==0
+    assert page.locator('#main .v15-actions').count()==0
+    assert page.locator('#D07 #D14').count()==1
+    print('filter height:',page.locator('#D01').bounding_box()['height'])
+    page.locator('#D14').select_option('completion')
+    assert page.locator('#D07 .v17-bar').first.get_attribute('data-unit')==page.locator('#D08 .v17-bar').first.get_attribute('data-unit')
+    page.locator('#D07 .v17-bar').first.click()
+    assert page.locator('#D07 .v17-bar').first.get_attribute('data-person')
+    page.locator('#D08 .v17-bar').first.click()
+    assert page.locator('.drawerbg').count()==1
+    page.evaluate('closeDrawer()')
+    page.get_by_role('button',name='← Компания').click()
+    assert page.locator('select[name="unit"]').input_value()=='Все подразделения'
+    page.locator('#D14').select_option('name')
+    page.screenshot(path='/mnt/data/FL_v17.1.1_overview.png')
     assert page.locator('.v17-kpi').count()==4
     assert page.evaluate('db.people.length')==163
     assert page.evaluate('db.enrollments.length')==63
