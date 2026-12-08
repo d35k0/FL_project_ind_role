@@ -23,7 +23,12 @@ const workspaceIcon = (() => {
     people: 'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M5 21v-3a7 7 0 0 1 14 0v3',
     units: 'M3 21V7l9-4v18 M12 9h8v12 M1 21h22 M6 10h2 M6 14h2 M15 13h2',
     inbox: 'M2 16l4-11h12l4 11v4H2z M2 16h6l2 2h4l2-2h6',
-    audit: 'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2'
+    audit: 'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2',
+    news: 'M4 4h13v16H4z M17 8h3v10a2 2 0 0 1-4 0z M7 8h7 M7 12h7 M7 16h5',
+    notifications: 'M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6 M10 20a2 2 0 0 0 4 0',
+    reviews: 'M12 3l3 6 6 1-4.5 4.4 1 6.1L12 17.5 6.5 20.5l1-6.1L3 10l6-1z',
+    questions: 'M4 4h16v12H8l-4 4z M9 9h6 M9 12h4',
+    gamification: 'M8 4h8v4a4 4 0 0 1-8 0z M8 6H4v2a4 4 0 0 0 4 4 M16 6h4v2a4 4 0 0 1-4 4 M12 12v5 M8 21h8 M9 17h6v4H9z'
   };
   paths.tasks = paths.enrollments;
   paths.advanced = paths.director;

@@ -7,7 +7,8 @@ const WorkspaceUI = (() => {
     ['Оценка', 'assessment', [['assessment','Оценки'],['testing','Тестирование'],['practice','Практическая аттестация'],['campaigns','Кампании'],['360','Оценка 360°']]],
     ['Развитие', 'idp', [['v20assessment','Компетенции'],['idp','ИПР'],['v20development','Планы по оценкам'],['onboarding','Адаптация'],['reserve','Кадровый резерв']]],
     ['Организация', 'people', [['people','Сотрудники'],['units','Подразделения'],['positions','Должности'],['managers','Руководители'],['inbox','Входящие'],['tasks','Задачи']]],
-    ['Аналитика', 'advanced', [['advanced','Исполнение'],['matrix','Матрица обученности'],['heatmap','Тепловая карта'],['discipline','Дисциплина'],['problemCourses','Проблемные курсы'],['quizReport','Тестирование'],['activity','Активность'],['nps','NPS'],['csat','CSAT'],['effectiveness','Эффективность'],['reports','Отчёты']]],
+    ['Сообщество', 'news', [['news','Лента новостей'],['notifications','Уведомления'],['reviews','Отзывы о курсах'],['questions','Вопросы по курсам'],['gamification','Геймификация']]],
+    ['Аналитика', 'advanced', [['advanced','Исполнение'],['matrix','Матрица обученности'],['heatmap','Тепловая карта'],['discipline','Дисциплина'],['problemCourses','Проблемные курсы'],['quizReport','Тестирование'],['activity','Активность'],['nps','NPS'],['csat','CSAT'],['effectiveness','Эффективность'],['reports','Отчёты'],['reportBuilder','Конструктор отчётов'],['reportTemplates','Мои отчёты']]],
     ['Бюджет', 'budget', [['budget','Обзор'],['plan','Планирование'],['request','Заявки'],['fact','Расходы'],['commitment','Обязательства'],['vendors','Провайдеры']]],
     ['Настройки', 'settings', [['settings','Системные параметры'],['v20accounts','Аккаунты и роли'],['directories','Справочники и импорт'],['backup','Резервное копирование']]]
   ];
@@ -15,12 +16,14 @@ const WorkspaceUI = (() => {
     ['Обзор','overview',[['home','Обзор']]],['Моя команда','people',[['team','Моя команда']]],
     ['Обучение','courses',[['learning','Обучение команды'],['practice','Проверка практики']]],
     ['Календарь','rules',[['calendar','Календарь']]],['Оценка','assessment',[['assessment','Оценка команды']]],
-    ['Развитие','idp',[['development','ИПР команды']]]
+    ['Развитие','idp',[['development','ИПР команды']]],
+    ['Сообщество','news',[['news','Лента новостей'],['notifications','Уведомления'],['gamification','Геймификация']]]
   ];
   const employee = [
     ['Главная','overview',[['home','Главная']]],['Моё обучение','courses',[['learning','Моё обучение']]],
     ['Мой календарь','rules',[['calendar','Мой календарь']]],['Моё развитие','idp',[['development','Мой план развития'],['assessment','Моя оценка']]],
-    ['Мои опросы','assessment',[['surveys','Мои опросы']]],['Сертификаты','reports',[['certificates','Сертификаты']]]
+    ['Мои опросы','assessment',[['surveys','Мои опросы']]],['Сертификаты','reports',[['certificates','Сертификаты']]],
+    ['Сообщество','news',[['news','Лента новостей'],['notifications','Уведомления'],['reviews','Мои отзывы'],['questions','Мои вопросы'],['gamification','Мои достижения']]]
   ];
   const menus = {admin, manager, employee};
   const servicePages = new Set(['people','units','tasks','inbox']);
@@ -88,7 +91,7 @@ const WorkspaceUI = (() => {
     const main = document.querySelector('#main');
     if (context.workspace === 'admin') {
       const analytical = ['overview','heatmap','problemCourses','discipline'].includes(context.route);
-      const localControls = ['advanced','reports','quizReport','settings','backup'].includes(context.route);
+      const localControls = ['advanced','reports','quizReport','settings','backup','news','notifications','reviews','questions','gamification','reportBuilder','reportTemplates'].includes(context.route);
       document.querySelector('#S02').innerHTML = analytical ? FLDashboard.filters() : localControls ? '' : FilterBar();
     }
     main.querySelectorAll('table').forEach((table,i) => {
