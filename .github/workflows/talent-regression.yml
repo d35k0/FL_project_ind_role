@@ -1,9 +1,9 @@
 name: FL Talent regression
 on:
   push:
-    paths: ['talent/**', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
+    paths: ['talent/**', 'shared/**', '*.html', 'app.js', 'style.css', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
   pull_request:
-    paths: ['talent/**', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
+    paths: ['talent/**', 'shared/**', '*.html', 'app.js', 'style.css', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,4 +26,5 @@ jobs:
         run: |
           export CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           npm run test:browser
+          npm run test:responsive
           npm run test:integration

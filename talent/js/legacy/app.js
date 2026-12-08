@@ -1,7 +1,8 @@
 
 /* INITIAL загружается из demo-data.js */
 const KEY='fl_hr_workspace_v3_state';
-let db;try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(INITIAL)}catch{db=structuredClone(INITIAL)}
+const sharedStore=FLStorage.create(localStorage,KEY);
+let db=sharedStore.load(INITIAL);
 const ROLE = (document.documentElement.dataset.role || 'director');
 const ROLE_CONFIG={
  director:{label:'HR-директор',person:'Екатерина Волкова',title:'Управление и аналитика',page:'director'},
@@ -38,7 +39,7 @@ const get=(arr,id)=>db[arr].find(x=>x.id===id);
 const emp=id=>get('people',id),vac=id=>get('vacancies',id),course=id=>get('courses',id);
 const name=id=>emp(id)?.name||'—';
 const persistenceHooks=[];
-function persist(){for(const h of persistenceHooks)h.prepare();localStorage.setItem(KEY,JSON.stringify(db));for(const h of persistenceHooks)h.saved?.()}
+function persist(){for(const h of persistenceHooks)h.prepare();sharedStore.save(db);for(const h of persistenceHooks)h.saved?.()}
 // Schema v4 migration: only known DEMO seeded enrollment IDs get illustrative deadlines.
 // Real/user-created legacy assignments without a deadline remain undefined and require review.
 const FL_DEMO_DUE_MAP={"ENR-001":"2026-11-15","ENR-002":"2026-11-18","ENR-003":"2026-11-21","ENR-004":"2026-11-24","ENR-005":"2026-11-27","ENR-006":"2026-11-30","ENR-007":"2026-12-03","ENR-008":"2026-12-06","ENR-009":"2026-12-09","ENR-010":"2026-12-12","ENR-011":"2026-12-15","ENR-012":"2026-12-18","ENR-013":"2026-12-21","ENR-014":"2026-12-24","ENR-015":"2026-12-27","ENR-016":"2026-12-30","ENR-017":"2027-01-02","ENR-018":"2027-01-05","ENR-019":"2027-01-08","ENR-020":"2027-01-11","ENR-021":"2027-01-14","ENR-022":"2027-01-17","ENR-023":"2027-01-20","ENR-024":"2027-01-23","ENR-025":"2026-11-17","ENR-026":"2026-11-20","ENR-027":"2026-11-23","ENR-028":"2026-11-26","ENR-029":"2026-11-29","ENR-030":"2026-12-02","ENR-031":"2026-12-05","ENR-032":"2026-12-08","ENR-033":"2026-12-11","ENR-034":"2026-12-14","ENR-035":"2026-12-17","ENR-036":"2026-12-20","ENR-037":"2026-12-23","ENR-038":"2026-12-26","ENR-039":"2026-12-29","ENR-040":"2027-01-01","ENR-041":"2027-01-04","ENR-042":"2027-01-07","ENR-043":"2027-01-10","ENR-044":"2027-01-13","ENR-045":"2027-01-16","ENR-046":"2027-01-19","ENR-047":"2027-01-22","ENR-048":"2026-11-16","ENR-049":"2026-11-19","ENR-050":"2026-11-22","ENR-051":"2026-11-25","ENR-052":"2026-11-28","ENR-053":"2026-12-01","ENR-054":"2026-12-04","ENR-055":"2026-12-07","ENR-056":"2026-12-10","ENR-057":"2026-12-13","ENR-058":"2026-12-16","ENR-059":"2026-12-19","ENR-060":"2026-12-22","ENR-061":"2026-12-25","ENR-062":"2026-12-28","ENR-063":"2026-12-31"};
