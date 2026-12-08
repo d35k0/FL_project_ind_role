@@ -14,12 +14,12 @@
  function transaction(fn,refresh=true){const old=structuredClone(db);try{const m=ensure();m.version=1;fn(m);persist()}catch(e){for(const k of Object.keys(db))delete db[k];Object.assign(db,old);toast('Не сохранено: '+e.message);return false}if(refresh){try{closeDrawer();renderContent()}catch(e){console.error(e);toast('Данные сохранены. Обновите страницу.')}}return true}
  function event(m,e,type,extra={}){m.events.push({id:uid(),at:stamp(),enrollmentId:e.id,employeeId:e.employeeId,courseId:e.courseId,courseVersion:e.courseVersion,type,...extra})}
  function safeURL(s){try{if(!s||/\s/.test(s)||/^\/\//.test(s))return '';const u=new URL(s,'https://example.invalid/talent/index.html');return ['https:','http:'].includes(u.protocol)?E(s):''}catch{return ''}}
- const eligible=()=>db.people.filter(p=>p.status!=='Уволен');
+ const eligible=()=>db.people.filter(FLAnalytics.eligible);
  const assignmentEligible=()=>eligible().filter(p=>!window.FL20||FL20.assignmentAllowed(p.id));
  const activeCourses=()=>db.courses.filter(c=>!c.archived);
  // Existing completed records are not rewritten. Newly created assignments pin current version on first persist.
- const originalPersist=persist;let known=new Set(db.enrollments.map(e=>e.id));
- persist=function(){const added=db.enrollments.filter(e=>!known.has(e.id));for(const e of added){if(e.courseVersion===undefined)e.courseVersion=versions(e.courseId).at(-1)?.version||0;e.assignedAt||=stamp()}originalPersist();known=new Set(db.enrollments.map(e=>e.id))};
+ let known=new Set(db.enrollments.map(e=>e.id));
+ persistenceHooks.push({prepare(){const added=db.enrollments.filter(e=>!known.has(e.id));for(const e of added){if(e.courseVersion===undefined)e.courseVersion=versions(e.courseId).at(-1)?.version||0;e.assignedAt||=stamp()}},saved(){known=new Set(db.enrollments.map(e=>e.id))}});
  function addEnrollment(m,pid,cid,due,source,extra={}){if(!person(pid)||!course(cid)||course(cid).archived)throw Error('Сотрудник или действующий курс не найден');const e={id:uid(),employeeId:pid,courseId:cid,courseVersion:versions(cid).at(-1)?.version||0,assignedAt:stamp(),due,status:'Назначено',progress:0,source,...extra};db.enrollments.push(e);event(m,e,'assigned');return e}
  function blocked(e){return (e.prerequisites||[]).some(id=>enrollment(id)?.status!=='Завершено')}
  function selectedPeople(f){const unit=val(f,'unit'),pid=val(f,'employee'),position=val(f,'position');return assignmentEligible().filter(p=>(!pid||p.id===pid)&&(!unit||p.unit===unit)&&(!position||p.position===position))}
