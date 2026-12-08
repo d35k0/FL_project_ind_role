@@ -1,6 +1,6 @@
 # FL Talent Enterprise v20.3 — накопительная DEMO-сборка
 
-**Актуальная инструкция и ограничения:** [RELEASE-v20.3.md](docs/RELEASE-v20.3.md). [Учётные записи и импорт](docs/HR-ACCOUNTS-v20.md). [Статус технологий](docs/TECHNOLOGY-STATUS-v20.3.md). [Обзор iSpring LMS и сопоставление с проектом](docs/ISPRING-LMS-RESEARCH.md). **Новое в v23:** [социальный слой и отчётность](docs/RELEASE-v23-SOCIAL-REPORTING.md). Старое руководство ниже сохранено для справки по legacy-модулям.
+**Актуальная инструкция и ограничения:** [RELEASE-v20.3.md](docs/RELEASE-v20.3.md). [Учётные записи и импорт](docs/HR-ACCOUNTS-v20.md). [Статус технологий](docs/TECHNOLOGY-STATUS-v20.3.md). [Обзор iSpring LMS и сопоставление с проектом](docs/ISPRING-LMS-RESEARCH.md). **Новое в v23:** [социальный слой и отчётность](docs/RELEASE-v23-SOCIAL-REPORTING.md). **Аудит и план оценки/развития:** [ARCHITECTURE-AUDIT-v23-ASSESSMENT.md](docs/ARCHITECTURE-AUDIT-v23-ASSESSMENT.md). Старое руководство ниже сохранено для справки по legacy-модулям.
 
 ---
 
