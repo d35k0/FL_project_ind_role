@@ -1,6 +1,6 @@
 {
   "name": "fl-talent-enterprise-demo",
-  "version": "22.0.0-alpha.3",
+  "version": "22.0.0-rc.1",
   "private": true,
   "description": "Static demo; development tools are not required by GitHub Pages users.",
   "engines": {
@@ -11,6 +11,7 @@
     "test:browser": "python talent/tests/browser-smoke.py && python talent/tests/builder-smoke.py && python talent/tests/enterprise-v18-smoke.py && python talent/tests/enterprise-v20-smoke.py && python talent/tests/employee-card-smoke.py",
     "test:integration": "python talent/tests/enterprise-v20-http.py",
     "test:integration:inline": "FL20_INLINE_TEST=1 python talent/tests/enterprise-v20-http.py",
+    "test:workspace": "python talent/tests/workspace-v22.py",
     "test:responsive": "python talent/tests/responsive-v22.py"
   }
 }

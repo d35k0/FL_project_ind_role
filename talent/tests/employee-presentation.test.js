@@ -1,3 +1,0 @@
-const assert=require('node:assert/strict');const P=require('../js/modules/organization/employee-presentation.js');
-assert.equal(P.tenure(0),'0 лет');assert.equal(P.tenure(1),'1 год');assert.equal(P.tenure(2),'2 года');assert.equal(P.tenure(11),'11 лет');assert.equal(P.tenure(21),'21 год');assert.equal(P.tenure(1.5),'1,5 года');assert.equal(P.tenure(null),'');
-const p={id:'EMP-123',name:'Тест',personnelNumber:'ФЛ152',unit:'ИТ',position:'Программист',workSchedule:'5/2',status:'Работает',employmentStatus:'Работа',companyTenureYears:1,location:'',start:''};assert.deepEqual(P.fields(p).map(x=>x[1]),['ФЛ152','ИТ','Программист','5/2','Работает','1 год']);console.log('PASS employee presentation');

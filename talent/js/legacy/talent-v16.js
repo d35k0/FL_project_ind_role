@@ -44,5 +44,4 @@
  };
  // No technical controls in the daily work header. Backup helpers remain available
  // for a developer from the console as v16DataCenter(), v16ExportData().
- appShell();
 })();

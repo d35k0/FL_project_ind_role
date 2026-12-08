@@ -7,7 +7,7 @@
 const esc15=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Accessible Escape-to-close and first-focus behavior for the existing right-hand form.
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&document.querySelector('.drawerbg')){e.preventDefault();closeDrawer();}
+ if(e.key==='Escape'&&document.querySelector('.drawerbg')){e.preventDefault();WorkspaceUI.dismiss();}
  if(e.key==='Tab'){
   const d=document.querySelector('.drawerbg .drawer');if(!d)return;
   const focusable=[...d.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')].filter(n=>n.getClientRects().length);
