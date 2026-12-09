@@ -1,9 +1,9 @@
 name: FL Talent regression
 on:
   push:
-    paths: ['talent/**', 'shared/**', '*.html', 'app.js', 'style.css', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
+    paths: ['talent/**', 'shared/**', 'server/**', '*.html', 'app.js', 'style.css', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
   pull_request:
-    paths: ['talent/**', 'shared/**', '*.html', 'app.js', 'style.css', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
+    paths: ['talent/**', 'shared/**', 'server/**', '*.html', 'app.js', 'style.css', 'package.json', 'package-lock.json', 'requirements-dev.txt', '.github/workflows/talent-regression.yml']
   workflow_dispatch:
 permissions:
   contents: read

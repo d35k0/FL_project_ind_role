@@ -1,0 +1,4 @@
+'use strict';
+const {DatabaseSync,backup}=require('node:sqlite');const fs=require('node:fs');const path=require('node:path');
+async function main(){const dir=process.env.FL_DATA_DIR||path.join(__dirname,'private');const src=path.join(dir,'foundation.sqlite');if(!fs.existsSync(src))throw Error('База не найдена');const dest=process.argv[2];if(!dest)throw Error('Укажите путь к новой резервной копии');if(fs.existsSync(dest))throw Error('Файл уже существует');const db=new DatabaseSync(src,{readOnly:true});try{await backup(db,dest);fs.chmodSync(dest,0o600);const check=new DatabaseSync(dest,{readOnly:true});try{if(check.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Проверка целостности не пройдена');}finally{check.close();}console.log('Копия создана; integrity_check: ok');}finally{db.close();}}
+main().catch(e=>{console.error(e.message);process.exitCode=1;});

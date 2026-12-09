@@ -7,11 +7,14 @@
     "node": "22.16.0"
   },
   "scripts": {
-    "test": "node talent/tests/analytics.test.js && node talent/tests/learning-v18.test.js && node talent/tests/enterprise-v20.test.js && node talent/tests/employee-import.test.js && node talent/tests/employee-presentation.test.js && node talent/tests/shared-storage.test.js",
+    "test": "node talent/tests/analytics.test.js && node talent/tests/learning-v18.test.js && node talent/tests/enterprise-v20.test.js && node talent/tests/employee-import.test.js && node talent/tests/employee-presentation.test.js && node talent/tests/shared-storage.test.js && node talent/tests/assessment-core.test.js && node --test talent/tests/assessment-v23.test.js && node talent/tests/clean-demo.test.js && npm run test:pilot",
     "test:browser": "python talent/tests/browser-smoke.py && python talent/tests/builder-smoke.py && python talent/tests/enterprise-v18-smoke.py && python talent/tests/enterprise-v20-smoke.py && python talent/tests/employee-card-smoke.py",
     "test:integration": "python talent/tests/enterprise-v20-http.py",
     "test:integration:inline": "FL20_INLINE_TEST=1 python talent/tests/enterprise-v20-http.py",
     "test:workspace": "python talent/tests/workspace-v22.py",
-    "test:responsive": "python talent/tests/responsive-v22.py"
+    "test:responsive": "python talent/tests/responsive-v22.py",
+    "start:pilot": "node server/foundation.js",
+    "backup:pilot": "node server/backup.js",
+    "test:pilot": "node --test talent/tests/foundation.test.js"
   }
 }

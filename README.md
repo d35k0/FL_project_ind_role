@@ -22,3 +22,8 @@
 В основе модели — отделение результата от завершения в [ADL xAPI, Result](https://github.com/adlnet/xAPI-Spec/blob/master/xAPI-Data.md#245-result)
 и событийный подход [1EdTech Caliper Analytics](https://github.com/1EdTech/Caliper-Spec).
 Попытки хранятся в локальной демобазе; внешние сервисы аналитики не подключены.
+
+
+## v24 — серверный пилот оценки
+
+Инструкция запуска, проверка и ограничения: [RELEASE-v24-foundation.md](RELEASE-v24-foundation.md). Старый статический DEMO не переведён на сервер.

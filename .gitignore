@@ -1,0 +1,6 @@
+/server/private/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+node_modules/
