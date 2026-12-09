@@ -175,3 +175,5 @@ body.dark .v23-me{background:#2d4633}
 .v23-template h3{margin:0 0 4px}
 @media(max-width:1000px){.v23-split,.v23-report-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.v23-comment-form{flex-direction:column}.v23-actions{margin-left:0}}
+/* RC1: compact navigation, viewport-aware without scaling. */
+@media(min-width:761px) and (min-height:600px){#sidebar{overflow:hidden;padding:8px;gap:0}#sidebar .brand{margin-bottom:8px;flex-wrap:nowrap}.primary-nav,.sidebar-bottom{gap:2px}.sidebar-bottom{padding-top:4px}#sidebar [data-route],#sidebar summary{min-height:30px;padding:5px 8px}}
