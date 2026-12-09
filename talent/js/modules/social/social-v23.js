@@ -69,7 +69,7 @@
   function ensure() {
     if (typeof db === 'undefined') return seed();
     if (!db.socialV23) {
-      db.socialV23 = seed();
+      db.socialV23 = db._flCleanDemoV23 ? {version:1,notifications:[],news:[],reviews:[],questions:[],points:[],badges:[],badgeRules:[]} : seed();
       if (typeof persist === 'function') persist();
     }
     const s = db.socialV23;

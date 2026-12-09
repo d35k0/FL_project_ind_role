@@ -28,7 +28,7 @@
  }
  window.v16ImportData=async function(){
   const file=document.getElementById('v16-json-file')?.files?.[0];if(!file)return toast('Выберите JSON-файл');
-  if(file.size>5*1024*1024)return toast('Размер резервной копии больше 5 МБ');
+  if(file.size>25*1024*1024)return toast('Размер резервной копии больше 25 МБ');
   let data;try{data=validate(JSON.parse(await file.text()))}catch(err){return toast('Импорт отклонён: '+err.message)}
   if(!confirm(`Восстановить ${data.people.length} сотрудников и ${data.enrollments.length} назначений? Текущие демоданные будут заменены.`))return;
   try{localStorage.setItem('fl_talent_v16_pre_import_backup',JSON.stringify(db));localStorage.setItem(V16_KEY,JSON.stringify(data));location.reload()}catch(err){toast('Ошибка сохранения: '+err.message)}

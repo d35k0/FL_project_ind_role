@@ -11,6 +11,7 @@ function addDays(start, days){ const d=ndate(start);d.setDate(d.getDate()+days);
 const em = id => db.people.find(p=>p.id===id);
 const co = id => db.courses.find(c=>c.id===id);
 function seedLms(){
+ if(db._flCleanDemoV23){for(const k of ["lmsPaths","lmsPathAssignments","lmsKnowledge","lmsAssessments","lmsPlans","lmsOnboarding","lmsRules","lmsQuizResults"])db[k]||=[];return;}
  db.lmsPaths ||= [
   {id:'PATH-01',title:'Первые 90 дней · Склад',audience:'Склад и производство',days:90,courseIds:db.courses.filter(x=>/Адаптац|Склад|Качеств/i.test(x.title+' '+x.category)).slice(0,3).map(x=>x.id),description:'Безопасность, приёмка, сортировка и стандарты качества'},
   {id:'PATH-02',title:'Продуктовый эксперт',audience:'Закупки',days:60,courseIds:db.courses.filter(x=>/Продукт|Экзот|Закупк/i.test(x.title+' '+x.category)).slice(0,3).map(x=>x.id),description:'Происхождение, сезонность, качество свежей продукции'},

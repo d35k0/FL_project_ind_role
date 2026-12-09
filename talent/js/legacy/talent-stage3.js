@@ -14,6 +14,7 @@ const optionList=(xs,selected)=>xs.map(([v,t])=>`<option value="${E(v)}" ${v===s
 const personSelect=id=>`<select class="field" id="${id}">${optionList(db.people.slice(0,120).map(p=>[p.id,p.name+' · '+p.unit]))}</select>`;
 const stamp=(message,key)=>{log(message,key);persist();closeDrawer();renderContent();toast(message)};
 function seed(){
+ if(db._flCleanDemoV23){for(const k of ["talentReviewCycles","talentReviewResponses","talentReserve","talentScormPackages"])db[k]||=[];return;}
   db.talentReviewCycles ||= [
     {id:'REV-001',title:'Пилотная оценка руководителей · Q4',audience:'Продажи',status:'Сбор',due:'2026-12-20',minimum:3,created:now()},
     {id:'REV-002',title:'Продуктовая экспертиза · Закупки',audience:'Закупки',status:'Проект',due:'2027-01-15',minimum:3,created:now()}
